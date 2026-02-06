@@ -20,13 +20,6 @@ export function useFaceAI() {
           faceapi.nets.faceRecognitionNet.loadFromUri(PROCTOR_CONFIG.MODELS_URI),
         ]);
 
-        // Try to load SSD, but fallback to Tiny if it fails or if we decide to default to Tiny
-        try {
-            await faceapi.nets.ssdMobilenetv1.loadFromUri(PROCTOR_CONFIG.MODELS_URI);
-        } catch (e) {
-            console.warn("SSD Mobilenet model missing, using TinyFaceDetector");
-        }
-
         // Always load TinyFaceDetector as a lightweight option/fallback
         await faceapi.nets.tinyFaceDetector.loadFromUri(PROCTOR_CONFIG.MODELS_URI);
 
